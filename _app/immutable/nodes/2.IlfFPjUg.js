@@ -1,4 +1,4 @@
-import{S as e,ct as t,j as n,lt as r,w as i}from"../chunks/DYRpmglb.js";var a=i(`<img src="https://avatars.githubusercontent.com/u/9501115" alt="Profile" class="svelte-112qgxv"/>`);function o(t){var n=a();e(t,n)}var s=i(`<article><!> <h1>Hello, I'm Macabeus! 🙋🏻‍♂️</h1> <p>I'm a Sr. Full-Stack Engineer at Anima, a startup company that improves the experience for designers and
+import{S as e,ct as t,j as n,lt as r,w as i}from"../chunks/B3G3wJ69.js";var a=i(`<img src="https://avatars.githubusercontent.com/u/9501115" alt="Profile" class="svelte-112qgxv"/>`);function o(t){var n=a();e(t,n)}var s=i(`<article><!> <h1>Hello, I'm Macabeus! 🙋🏻‍♂️</h1> <p>I'm a Sr. Full-Stack Engineer at Anima, a startup company that improves the experience for designers and
     front-end developers by automating their workflows.<br/> I work building plugins for design tools such as Figma and Adobe XD, as well as coding on our
     Python/Node backend.</p> <p>I learned how to code by contributing to open-source projects, so I love helping them in different ways.
     I have several personal projects on GitHub, approaching different topics, including reverse engineering,
