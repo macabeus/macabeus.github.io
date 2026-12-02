@@ -1,5 +1,6 @@
 <script lang="ts" generics="T extends { priority: number, link: string }">
   import type { Snippet } from 'svelte'
+  import ExternalLink from '#lib/components/ExternalLink.svelte'
 
   let { works, children }: {
     works: { [name: string]: T },
@@ -33,7 +34,7 @@
 <div>
   {#each sortedWorks as [name, workMetadata] (name)}
     <article>
-      <h5><a href={workMetadata.link} target="_blank" rel="noopener noreferrer">{name}</a></h5>
+      <h5><ExternalLink href={workMetadata.link}>{name}</ExternalLink></h5>
 
       {@render children(workMetadata, name)}
     </article>

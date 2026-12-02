@@ -1,15 +1,19 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { asset } from '$app/paths'
+  import { projectSubject } from '#lib/catalog.ts'
+  import ExternalLink from '#lib/components/ExternalLink.svelte'
   import GridImages from '#lib/components/GridImages.svelte'
   import GridWorks from '#lib/components/GridWorks.svelte'
+  import RelatedLink from '#lib/components/RelatedLink.svelte'
   import type { Repository } from '#lib/models/github.ts'
   import fetchRepositories from '#lib/network/fetchRepositories.ts'
+  import type { Tech } from '#lib/types.ts'
 
   type PetProject = {
     priority: number,
     link: string,
-    tags: string[],
+    tech: Tech[],
   }
 
   // Keys are the GitHub repository names, used to look up stars and descriptions
@@ -17,42 +21,42 @@
     'js-proposal-algebraic-effects': {
       priority: 1,
       link: 'https://github.com/macabeus/js-proposal-algebraic-effects',
-      tags: ['JS'],
+      tech: ['JavaScript'],
     },
     'GridView': {
       priority: 2,
       link: 'https://github.com/macabeus/GridView',
-      tags: ['Swift', 'Apple TV'],
+      tech: ['Swift', 'Apple TV'],
     },
     'rust-neander': {
       priority: 3,
       link: 'https://github.com/macabeus/rust-neander',
-      tags: ['Rust', 'Virtual Machine'],
+      tech: ['Rust', 'Virtual Machine'],
     },
     'react-gbajs': {
       priority: 4,
       link: 'https://github.com/macabeus/react-gbajs',
-      tags: ['TS', 'React'],
+      tech: ['TypeScript', 'React'],
     },
     'TvLightSegments': {
       priority: 5,
-      link: 'https://github.com/macabeus/js-TvLightSegments',
-      tags: ['Swift', 'Apple TV'],
+      link: 'https://github.com/macabeus/TvLightSegments',
+      tech: ['Swift', 'Apple TV'],
     },
     'fluent-typescript': {
       priority: 6,
-      link: 'https://github.com/macabeus/js-proposal-fluent-typescript',
-      tags: ['TS'],
+      link: 'https://github.com/macabeus/fluent-typescript',
+      tech: ['TypeScript'],
     },
     'switch-folklore': {
       priority: 7,
-      link: 'https://github.com/macabeus/js-switch-folklore',
-      tags: ['TS', 'C', 'React'],
+      link: 'https://github.com/macabeus/switch-folklore',
+      tech: ['TypeScript', 'C', 'React'],
     },
     'TvCodeScreen': {
       priority: 8,
       link: 'https://github.com/macabeus/TvCodeScreen',
-      tags: ['Swift', 'Apple TV'],
+      tech: ['Swift', 'Apple TV'],
     },
   }
 
@@ -69,10 +73,19 @@
 </script>
 
 <style>
-  .tag ~ .tag::before {
-    content: ', '
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
 </style>
+
+{#snippet related(link: string)}
+  {@const found = projectSubject(link)}
+  {#if found}
+    <RelatedLink {...found} />
+  {/if}
+{/snippet}
 
 <article>
   <h1>Highlighted Open Source Projects</h1>
@@ -98,7 +111,7 @@
   />
 
   <article>
-    <h5><a href="https://github.com/macabeus/klo-gba.js" target="_blank" rel="noopener noreferrer">klo-gba.js</a></h5>
+    <h5><ExternalLink href="https://github.com/macabeus/klo-gba.js">klo-gba.js</ExternalLink></h5>
 
     <p>
       It's the level editor for <strong>Klonoa: Empire of Dreams</strong> game.
@@ -107,10 +120,12 @@
     <p>
       Using this web tool, you can push the limits of this awesome game by customizing its maps and playing a custom ROM.
     </p>
+
+    {@render related('https://github.com/macabeus/klo-gba.js')}
   </article>
 
   <article>
-    <h5><a href="https://github.com/macabeus/macro-compiler" target="_blank" rel="noopener noreferrer">Macro Compiler</a></h5>
+    <h5><ExternalLink href="https://github.com/macabeus/macro-compiler">Macro Compiler</ExternalLink></h5>
 
     <p>
       It's the compiler from EventMacro to an OpenKore plugin (a script written in Perl).
@@ -123,10 +138,12 @@
     <p>
       The compiler outputs a script in Perl since OpenKore itself is written in Perl.
     </p>
+
+    {@render related('https://github.com/macabeus/macro-compiler')}
   </article>
 
   <article>
-    <h5><a href="https://github.com/macabeus/vscode-fluent" target="_blank" rel="noopener noreferrer">vscode-fluent</a></h5>
+    <h5><ExternalLink href="https://github.com/macabeus/vscode-fluent">vscode-fluent</ExternalLink></h5>
 
     <p>
       <strong>Fluent</strong> is Mozilla's programming language for natural-sounding translations.
@@ -136,6 +153,8 @@
       And <strong>vscode-fluent</strong> is the Visual Code Studio extension to improve developer experience while working
       with this language, offering features such as syntax errors, code action to extract a string, and much more!
     </p>
+
+    {@render related('https://github.com/macabeus/vscode-fluent')}
   </article>
 </article>
 
@@ -143,7 +162,7 @@
   <h1>Pet Open Source Projects</h1>
 
   <GridWorks works={petProjects}>
-    {#snippet children({ tags }, name)}
+    {#snippet children({ link, tech }, name)}
       {@const repository = repositories.get(name)}
 
       {#if repository?.description}
@@ -154,11 +173,13 @@
         <p>⭐ {repository.stargazers_count}</p>
       {/if}
 
-      <p>
-        {#each tags as tag (tag)}
-          <span class="tag">{tag}</span>
+      <p class="tech">
+        {#each tech as name (name)}
+          <span class="chip filled">{name}</span>
         {/each}
       </p>
+
+      {@render related(link)}
     {/snippet}
   </GridWorks>
 </article>

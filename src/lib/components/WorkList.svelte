@@ -1,8 +1,7 @@
 <script lang="ts">
-  import WorkCell from '#lib/components/WorkCell.svelte'
-  import type { Paper, Post, Talk } from '#lib/types.ts'
+  import type { Snippet } from 'svelte'
 
-  let { works }: { works: Array<Post | Paper | Talk> } = $props()
+  let { children }: { children: Snippet } = $props()
 </script>
 
 <style>
@@ -14,7 +13,5 @@
 </style>
 
 <div>
-  {#each works as work (work.title)}
-    <WorkCell {work} />
-  {/each}
+  {@render children()}
 </div>

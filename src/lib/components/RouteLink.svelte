@@ -4,7 +4,10 @@
   import { page } from '$app/state'
   import type { RouteId } from '$app/types'
 
-  let { path, children }: { path: RouteId, children: Snippet } = $props()
+  // The navigation only links to pages without parameters
+  type StaticRouteId = Exclude<RouteId, `${string}[${string}`>
+
+  let { path, children }: { path: StaticRouteId, children: Snippet } = $props()
 
   const active = $derived(page.url.pathname === path)
 </script>
