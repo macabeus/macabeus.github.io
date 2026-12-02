@@ -1,21 +1,16 @@
-<script lang="ts">
-  type Works<T extends { priority: number, link: string }> = { [name: string]: T }
+<script lang="ts" generics="T extends { priority: number, link: string }">
+  import type { Snippet } from 'svelte'
 
-  type WorksGeneric = $$Generic<{ priority: number, link: string }>
+  let { works, children }: {
+    works: { [name: string]: T },
+    children: Snippet<[T]>,
+  } = $props()
 
-  interface $$Props {
-    works: Works<WorksGeneric>
-  };
-
-  interface $$Slots {
-    default: WorksGeneric
-  }
-
-  export let works: $$Props['works']
-
-  $: sortedWorks = Object
-    .entries(works)
-    .sort((a, b) => a[1].priority - b[1].priority)
+  const sortedWorks = $derived(
+    Object
+      .entries(works)
+      .sort((a, b) => a[1].priority - b[1].priority)
+  )
 </script>
 
 <style>
@@ -36,11 +31,11 @@
 </style>
 
 <div>
-  {#each sortedWorks as [name, workMetadata]}
+  {#each sortedWorks as [name, workMetadata] (name)}
     <article>
       <h5><a href={workMetadata.link} target="_blank" rel="noopener noreferrer">{name}</a></h5>
 
-      <slot {...workMetadata}></slot>
+      {@render children(workMetadata)}
     </article>
   {/each}
 </div>

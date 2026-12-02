@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { assets } from '$app/paths'
+  import { asset } from '$app/paths'
   import RouteLink from './RouteLink.svelte'
   import SocialLinks from './SocialLinks.svelte'
 </script>
@@ -37,7 +37,7 @@
 </style>
 
 <header>
-  <img class="logo" src={`${assets}/logo.svg`} alt="Logo">
+  <img class="logo" src={asset('logo.svg')} alt="Logo">
 
   <div class="links-container">
     <nav>

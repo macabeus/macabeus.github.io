@@ -1,12 +1,13 @@
 <script lang="ts">
-  export let work: (Post | Paper | Talk)
+  let { work }: { work: Post | Paper | Talk } = $props()
 
-  const mainLink =
+  const mainLink = $derived(
     'link' in work ?
       work.link :
     'paperLink' in work ?
       work.paperLink :
       work.videoLink
+  )
 </script>
 
 <style>
@@ -40,11 +41,11 @@
     </p>
   {/if}
 
-  {#if 'previously' in work}
+  {#if 'previously' in work && work.previously}
     <p class="notes">
       Previously at:
 
-      {#each work.previously as previousWork}
+      {#each work.previously as previousWork (previousWork.link)}
         <span>
           <a href={previousWork.link} target="_blank" rel="noopener noreferrer">{previousWork.name}</a>
         </span>
@@ -55,7 +56,7 @@
   <p>
     <time datetime={work.date}>{work.date}</time>
     —
-    {#each work.tags as tag}
+    {#each work.tags as tag (tag)}
       <span>{tag}</span>
     {/each}
   </p>

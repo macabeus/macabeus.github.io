@@ -1,9 +1,10 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
   import Header from '../components/Header.svelte'
   import Seo from '../components/Seo.svelte'
   import '../app.css';
 
-  export const ssr = false;
+  let { children }: { children: Snippet } = $props()
 </script>
 
 <style>
@@ -18,10 +19,8 @@
   <Seo />
 </svelte:head>
 
-<body>
-  <Header />
+<Header />
 
-  <main>
-    <slot></slot>
-  </main>
-</body>
+<main>
+  {@render children()}
+</main>

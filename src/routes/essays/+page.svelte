@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteSet } from 'svelte/reactivity'
   import EmptyState from '../../components/EmptyState.svelte'
   import WorkCell from '../../components/WorkCell.svelte'
   import ToggleButton from '../../components/ToggleButton.svelte'
@@ -8,9 +9,9 @@
   const allLanguages = new Set(posts.map(post => post.language))
   const allTags = new Set(posts.flatMap(post => post.tags))
 
-  let enabledFilters = {
-    languages: new Set(),
-    tags: new Set(),
+  const enabledFilters = {
+    languages: new SvelteSet<string>(),
+    tags: new SvelteSet<string>(),
   }
 
   const getPosts = (filters: typeof enabledFilters) => {
@@ -31,7 +32,7 @@
     return result
   }
 
-  $: filteredPosts = getPosts(enabledFilters)
+  const filteredPosts = $derived(getPosts(enabledFilters))
 
   const makeToggleFilter = (attribute: keyof typeof enabledFilters, key: string) => (newStatus: boolean) => {
     if (newStatus) {
@@ -39,8 +40,6 @@
     } else {
       enabledFilters[attribute].delete(key)
     }
-
-    enabledFilters = enabledFilters
   }
 </script>
 
@@ -62,7 +61,7 @@
   <h1>Posts</h1>
 
   <div class="filters">
-    {#each [...allLanguages] as language}
+    {#each [...allLanguages] as language (language)}
       <ToggleButton onChanged={makeToggleFilter('languages', language)}>
         {language}
       </ToggleButton>
@@ -70,7 +69,7 @@
   </div>
 
   <div class="filters">
-    {#each [...allTags] as tag}
+    {#each [...allTags] as tag (tag)}
       <ToggleButton onChanged={makeToggleFilter('tags', tag)}>
         {tag}
       </ToggleButton>
@@ -79,7 +78,7 @@
 
   {#if filteredPosts.length > 0}
     <div class="works-list">
-      {#each filteredPosts as post}
+      {#each filteredPosts as post (post.link)}
         <WorkCell
           work={post}
         />
@@ -94,7 +93,7 @@
   <h1>Papers</h1>
 
   <div class="works-list">
-    {#each papers as article}
+    {#each papers as article (article.paperLink)}
       <WorkCell
         work={article}
       />

@@ -1,9 +1,12 @@
 <script lang="ts">
-  import { page } from '$app/stores'
+  import type { Snippet } from 'svelte'
+  import { resolve } from '$app/paths'
+  import { page } from '$app/state'
+  import type { RouteId } from '$app/types'
 
-  export let path: string
+  let { path, children }: { path: RouteId, children: Snippet } = $props()
 
-  $: active = $page.url.pathname === path
+  const active = $derived(page.url.pathname === path)
 </script>
 
 <style>
@@ -13,6 +16,6 @@
   }
 </style>
 
-<a href={path} class:active>
-  <slot></slot>
+<a href={resolve(path)} class:active>
+  {@render children()}
 </a>

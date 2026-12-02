@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { assets } from '$app/paths'
+  import { onMount } from 'svelte'
+  import { asset } from '$app/paths'
   import GridImages from '../../components/GridImages.svelte'
   import fetchRepositories from '../../network/fetchRepositories'
   import GridWorks from '../../components/GridWorks.svelte'
@@ -12,8 +13,7 @@
     tags: string[],
   }
 
-  let petProjects: { [projectName: string]: PetProject }
-  $: petProjects = {
+  const petProjects: { [projectName: string]: PetProject } = $state({
     'js-proposal-algebraic-effects': {
       priority: 1,
       link: 'https://github.com/macabeus/js-proposal-algebraic-effects',
@@ -70,7 +70,7 @@
       description: null,
       tags: ['Swift', 'Apple TV'],
     },
-  }
+  })
 
   const enrichmentPetProjects = async () => {
     const allRepos = await fetchRepositories()
@@ -82,11 +82,11 @@
           petProjects[repo.name].description = repo.description
         }
       })
-
-    petProjects = petProjects
   }
 
-  enrichmentPetProjects()
+  onMount(() => {
+    enrichmentPetProjects()
+  })
 </script>
 
 <style>
@@ -101,17 +101,17 @@
   <GridImages
     images={[
       {
-        src: `${assets}/klo-gba-js.png`,
+        src: asset('klo-gba-js.png'),
         alt: "klo-gba.js website, showing a Game Boy Advance running Klonoa's game and a tilemap editor",
         caption: 'klo-gba.js',
       },
       {
-        src: `${assets}/macro-compiler.png`,
+        src: asset('macro-compiler.png'),
         alt: 'Talk about MacroCompiler, with the slide showing the source code and its version compiled',
         caption: 'MacroCompiler',
       },
       {
-        src: `${assets}/vscode-fluent.png`,
+        src: asset('vscode-fluent.png'),
         alt: 'VSCode with the extension vscode-fluent running',
         caption: 'vscode-fluent',
       },
@@ -163,19 +163,21 @@
 <article>
   <h1>Pet Open Source Projects</h1>
 
-  <GridWorks works={petProjects} let:description={description} let:stargazers={stargazers} let:tags={tags}>
-    {#if description}
-      <p>{description}</p>
-    {/if}
+  <GridWorks works={petProjects}>
+    {#snippet children({ description, stargazers, tags })}
+      {#if description}
+        <p>{description}</p>
+      {/if}
 
-    {#if stargazers !== null}
-      <p>⭐ {stargazers}</p>
-    {/if}
+      {#if stargazers !== null}
+        <p>⭐ {stargazers}</p>
+      {/if}
 
-    <p>
-      {#each tags as tag}
-        <span class="tag">{tag}</span>
-      {/each}
-    </p>
+      <p>
+        {#each tags as tag (tag)}
+          <span class="tag">{tag}</span>
+        {/each}
+      </p>
+    {/snippet}
   </GridWorks>
 </article>

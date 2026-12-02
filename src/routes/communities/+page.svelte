@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { assets } from '$app/paths'
+  import { asset } from '$app/paths'
   import GridImages from '../../components/GridImages.svelte'
   import GridWorks from '../../components/GridWorks.svelte'
 
@@ -20,17 +20,17 @@
 <GridImages
   images={[
     {
-      src: `${assets}/pylestras.jpg`,
+      src: asset('pylestras.jpg'),
       alt: 'Photo showing a packed auditorium watching a speaker lecturing',
       caption: 'XIV Pylestras',
     },
     {
-      src: `${assets}/cocoaheads.png`,
+      src: asset('cocoaheads.png'),
       alt: 'Ending photo of an event with everyone',
       caption: '10th CocoaHeads Fortaleza',
     },
     {
-      src: `${assets}/cocoaheads-2.jpg`,
+      src: asset('cocoaheads-2.jpg'),
       alt: 'Photo showing a packed auditorium at the start of the event',
       caption: '10th CocoaHeads Fortaleza',
     },
@@ -59,7 +59,9 @@
 <article>
   <h1>Former Organizer</h1>
 
-  <GridWorks works={formerOrganizer} let:description={description}>
-    <p>{description}</p>
+  <GridWorks works={formerOrganizer}>
+    {#snippet children({ description })}
+      <p>{description}</p>
+    {/snippet}
   </GridWorks>
 </article>

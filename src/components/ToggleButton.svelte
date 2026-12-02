@@ -1,7 +1,9 @@
 <script lang="ts">
-  export let onChanged: (newStatus: boolean) => void
+  import type { Snippet } from 'svelte'
 
-  let active = false
+  let { onChanged, children }: { onChanged: (newStatus: boolean) => void, children: Snippet } = $props()
+
+  let active = $state(false)
 
   const toggleActiveHandle = () => {
     active = !active
@@ -36,8 +38,9 @@
 </style>
 
 <button
-  class={active ? 'active' : ''}
-  on:click={toggleActiveHandle}
+  class={{ active }}
+  aria-pressed={active}
+  onclick={toggleActiveHandle}
 >
-  <slot></slot>
+  {@render children()}
 </button>

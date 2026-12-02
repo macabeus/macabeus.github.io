@@ -14,14 +14,15 @@
 > git clone git@github.com:macabeus/macabeus.github.io.git
 ```
 
-2 - At the project root, start the SvelteKit's development mode
+2 - At the project root, install the dependencies (requires Node.js 22.17 or newer) and start the SvelteKit's development mode
 
 ```
-> cd macabeus.github.io.git
+> cd macabeus.github.io
+> npm install
 > npm run dev
 ```
 
-3 - Then the website will available at the URL [`http://localhost:3000/`](http://localhost:3000/)
+3 - Then the website will available at the URL [`http://localhost:5173/`](http://localhost:5173/)
 
 ## How to deploy
 
