@@ -1,7 +1,7 @@
-import{$ as e,E as t,_ as n,et as r,y as i}from"../chunks/BsS9FFiP.js";var a=i(`<img src="https://avatars.githubusercontent.com/u/9501115" alt="Profile" class="svelte-112qgxv"/>`);function o(e){var t=a();n(e,t)}var s=i(`<article><!> <h1>Hello, I'm Macabeus! 🙋🏻‍♂️</h1> <p>I'm a Sr. Full-Stack Engineer at Anima, a startup company that improves the experience for designers and
+import{S as e,ct as t,j as n,lt as r,w as i}from"../chunks/DYRpmglb.js";var a=i(`<img src="https://avatars.githubusercontent.com/u/9501115" alt="Profile" class="svelte-112qgxv"/>`);function o(t){var n=a();e(t,n)}var s=i(`<article><!> <h1>Hello, I'm Macabeus! 🙋🏻‍♂️</h1> <p>I'm a Sr. Full-Stack Engineer at Anima, a startup company that improves the experience for designers and
     front-end developers by automating their workflows.<br/> I work building plugins for design tools such as Figma and Adobe XD, as well as coding on our
     Python/Node backend.</p> <p>I learned how to code by contributing to open-source projects, so I love helping them in different ways.
     I have several personal projects on GitHub, approaching different topics, including reverse engineering,
     compilers, and VS Code plugins.</p> <p>Last but not least, I love developer communities, and I have been helping many of them for years now,
     both as an organizer and speaker.</p> <p>Got a project to discuss? Want me to speak at your event? Anything else? Let's chat! Feel free to
-    email me: <a href="mailto:bruno.macabeus@gmail.com">bruno.macabeus@gmail.com</a>.</p></article>`);function c(i){var a=s();o(t(a),{}),e(10),r(a),n(i,a)}export{c as component};
+    email me: <a href="mailto:bruno.macabeus@gmail.com">bruno.macabeus@gmail.com</a>.</p></article>`);function c(i){var a=s();o(n(a),{}),t(10),r(a),e(i,a)}export{c as component};
