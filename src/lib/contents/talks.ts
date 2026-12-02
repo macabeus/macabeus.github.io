@@ -1,10 +1,13 @@
 import type { Talk } from '#lib/types.ts'
 
+/** A snapshot on the Wayback Machine, for event pages that are gone or never had their own link */
+const webArchive = (snapshot: string) => `https://web.archive.org/web/${snapshot}`
+
 const talks: Talk[] = [
   {
     versions: [
       {
-        title: 'Retro Game Decompilation Using AI',
+        title: 'Retro Game Decompilation (+ AI)',
         language: 'English',
         presentations: [
           {
@@ -12,6 +15,11 @@ const talks: Talk[] = [
             eventName: 'Heapcon 2026',
             eventLink: 'https://heapcon.io/2026/speakers/bruno-macabeus',
             slidesLinks: ['https://speakerdeck.com/macabeus/en-retro-game-decompilation-5c73590a-df31-4b75-ae8b-8392bd87769d'],
+          },
+          {
+            date: '2026-09-24',
+            eventName: 'BruCON 2026',
+            eventLink: 'https://www.brucon.org/',
           },
           {
             date: '2025-12-04',
@@ -51,22 +59,27 @@ const talks: Talk[] = [
             slidesLinks: ['https://speakerdeck.com/macabeus/the-day-i-reverse-engineered-a-furry-gameboy-advance-game'],
           },
           {
-            eventName: 'The Conf 2019',
-            videoLinks: ['https://www.youtube.com/watch?v=X88pmwSltAY'],
-          },
-          {
             date: '2019-10-30',
             eventName: 'coding portugal #3',
             eventLink: 'https://www.meetup.com/coding-portugal/events/264314473',
             slidesLinks: ['https://speakerdeck.com/macabeus/the-day-i-reverse-engineered-a-gameboy-advance-game-coding-portugal-meetup'],
           },
           {
+            date: '2019-09-14',
             eventName: 'BalCCon2k19',
+            eventLink: webArchive('20230328123204/https://2k19.balccon.org/events/302.html'),
             videoLinks: ['https://www.youtube.com/watch?v=xh0V1jRVnQI'],
+          },
+          {
+            date: '2019-08-17',
+            eventName: 'The Conf 2019',
+            eventLink: webArchive('20191020135415/https://2019.theconf.club/'),
+            videoLinks: ['https://www.youtube.com/watch?v=X88pmwSltAY'],
           },
           {
             date: '2019-06-28',
             eventName: 'ReactSP #35',
+            eventLink: webArchive('20250819084029/https://www.meetup.com/reactjs-sp/events/262437144/'),
             slidesLinks: ['https://speakerdeck.com/macabeus/the-day-i-reverse-engineered-a-gameboy-advance-game-reactsp-number-35'],
           },
         ],
@@ -85,7 +98,7 @@ const talks: Talk[] = [
           {
             date: '2022-10-22',
             eventName: 'H2HC 2022',
-            eventLink: 'http://web.archive.org/web/20230530085444/http://www.h2hc.org.br/h2hc/en/palestrantes',
+            eventLink: webArchive('20230530085444/http://www.h2hc.org.br/h2hc/en/palestrantes'),
             slidesLinks: ['https://speakerdeck.com/macabeus/o-dia-que-fiz-engenharia-reversa-num-jogo-de-gameboy-advance'],
           },
         ],
@@ -160,20 +173,11 @@ const talks: Talk[] = [
         language: 'English',
         presentations: [
           {
-            date: '2026-01-15',
-            slidesLinks: ['https://speakerdeck.com/macabeus/js-plus-html-puzzles'],
-          },
-        ],
-      },
-      {
-        title: 'Creepy JS+HTML puzzles',
-        language: 'English',
-        presentations: [
-          {
             date: '2024-03-28',
             eventName: 'Frontend.OPO #2',
             eventLink: 'https://www.meetup.com/frontend-opo/events/298299967',
             videoLinks: ['https://www.youtube.com/watch?v=y3zMQM9P24I'],
+            slidesLinks: ['https://speakerdeck.com/macabeus/js-plus-html-puzzles'],
           },
         ],
       },
@@ -237,6 +241,7 @@ const talks: Talk[] = [
           {
             date: '2018-04-07',
             eventName: 'Elug Meetups #13',
+            eventLink: webArchive('20190509231440/https://www.meetup.com/elug_sp/events/248898962/'),
             slidesLinks: ['https://speakerdeck.com/macabeus/event-sourcing-architecture-using-elixir-old-version'],
           },
         ],
@@ -270,7 +275,7 @@ const talks: Talk[] = [
           {
             date: '2017-11-23',
             eventName: '12º CocoaHeads Fortaleza',
-            eventLink: 'https://web.archive.org/web/20190119180006/https://www.cocoaheads.com.br/agendas/detalhes/215',
+            eventLink: webArchive('20190119180006/https://www.cocoaheads.com.br/agendas/detalhes/215'),
             videoLinks: ['https://youtu.be/oomQ-FXKA84'],
             slidesLinks: ['https://speakerdeck.com/macabeus/graphql-plus-ios'],
           },
@@ -289,6 +294,7 @@ const talks: Talk[] = [
           {
             date: '2017-05-26',
             eventName: '11º CocoaHeads Fortaleza',
+            eventLink: webArchive('20181228163405/http://www.cocoaheads.com.br/agendas/detalhes/196'),
             slidesLinks: ['https://speakerdeck.com/macabeus/plug-in-architecture-pattern-with-swift'],
           },
         ],
@@ -306,6 +312,7 @@ const talks: Talk[] = [
           {
             date: '2016-11-12',
             eventName: 'XIII Pylestras',
+            eventLink: webArchive('20171003085209/http://pylestras.org/evento/xiii-pylestras/'),
             videoLinks: [
               'https://www.youtube.com/watch?v=rAHatB_Q3AA',
               'https://www.youtube.com/watch?v=DwAWojB-970',
@@ -316,6 +323,42 @@ const talks: Talk[] = [
       },
     ],
     topics: ['Compilers & Languages'],
+    tech: ['Python'],
+  },
+  {
+    versions: [
+      {
+        title: 'Como quebrar captcha',
+        language: 'Portuguese',
+        presentations: [
+          {
+            date: '2016-06-04',
+            eventName: 'XII Pylestras',
+            eventLink: webArchive('20171003083025/http://pylestras.org/evento/xii-pylestras/'),
+            slidesLinks: ['https://slides.com/brunomacabeus/quebrarcaptcha'],
+          },
+        ],
+      },
+    ],
+    topics: ['Security'],
+    tech: ['Python'],
+  },
+  {
+    versions: [
+      {
+        title: 'Spyck: framework de coleta de dados',
+        language: 'Portuguese',
+        presentations: [
+          {
+            date: '2016-04-09',
+            eventName: 'XI Pylestras',
+            eventLink: webArchive('20171003080930/http://pylestras.org/evento/xi-pylestras/'),
+            slidesLinks: ['https://slides.com/brunomacabeus/spyck-1'],
+          },
+        ],
+      },
+    ],
+    topics: ['Tooling'],
     tech: ['Python'],
   },
 ]
