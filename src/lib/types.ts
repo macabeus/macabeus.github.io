@@ -1,0 +1,31 @@
+export type Post = {
+  title: string,
+  date: string,
+  language: string,
+  link: string,
+  tags: string[],
+}
+
+export type Paper = {
+  title: string,
+  date: string,
+  eventName: string,
+  paperLink: string,
+  eventLink: string,
+  tags: string[],
+}
+
+export type Talk = {
+  title: string,
+  date: string,
+  language: string,
+  eventName: string,
+  videoLink: string,
+  slidesLink: string,
+  eventLink: string,
+  previously?: Array<{
+    name: string,
+    link: string,
+  }>,
+  tags: string[],
+}

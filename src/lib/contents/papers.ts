@@ -1,3 +1,5 @@
+import type { Paper } from '#lib/types.ts'
+
 const papers: Paper[] = [
   {
     title: 'Protocolos IPFS e IPNS como meio para o controle de botnet: prova de conceito',

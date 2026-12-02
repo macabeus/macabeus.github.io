@@ -1,3 +1,5 @@
+import type { Post } from '#lib/types.ts'
+
 const posts: Post[] = [
   {
     title: 'Engenharia reversa num jogo de Gameboy Advance  —  Guia Completo',

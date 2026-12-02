@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Paper, Post, Talk } from '#lib/types.ts'
+
   let { work }: { work: Post | Paper | Talk } = $props()
 
   const mainLink = $derived(

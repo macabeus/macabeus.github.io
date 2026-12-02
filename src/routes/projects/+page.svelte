@@ -1,91 +1,70 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { asset } from '$app/paths'
-  import GridImages from '../../components/GridImages.svelte'
-  import fetchRepositories from '../../network/fetchRepositories'
-  import GridWorks from '../../components/GridWorks.svelte'
+  import GridImages from '#lib/components/GridImages.svelte'
+  import GridWorks from '#lib/components/GridWorks.svelte'
+  import type { Repository } from '#lib/models/github.ts'
+  import fetchRepositories from '#lib/network/fetchRepositories.ts'
 
   type PetProject = {
     priority: number,
     link: string,
-    stargazers: number | null,
-    description: string | null,
     tags: string[],
   }
 
-  const petProjects: { [projectName: string]: PetProject } = $state({
+  // Keys are the GitHub repository names, used to look up stars and descriptions
+  const petProjects: { [repositoryName: string]: PetProject } = {
     'js-proposal-algebraic-effects': {
       priority: 1,
       link: 'https://github.com/macabeus/js-proposal-algebraic-effects',
-      stargazers: null,
-      description: null,
       tags: ['JS'],
     },
     'GridView': {
       priority: 2,
       link: 'https://github.com/macabeus/GridView',
-      stargazers: null,
-      description: null,
       tags: ['Swift', 'Apple TV'],
     },
     'rust-neander': {
       priority: 3,
       link: 'https://github.com/macabeus/rust-neander',
-      stargazers: null,
-      description: null,
       tags: ['Rust', 'Virtual Machine'],
     },
     'react-gbajs': {
       priority: 4,
       link: 'https://github.com/macabeus/react-gbajs',
-      stargazers: null,
-      description: null,
       tags: ['TS', 'React'],
     },
     'TvLightSegments': {
       priority: 5,
       link: 'https://github.com/macabeus/js-TvLightSegments',
-      stargazers: null,
-      description: null,
       tags: ['Swift', 'Apple TV'],
     },
     'fluent-typescript': {
       priority: 6,
       link: 'https://github.com/macabeus/js-proposal-fluent-typescript',
-      stargazers: null,
-      description: null,
       tags: ['TS'],
     },
     'switch-folklore': {
       priority: 7,
       link: 'https://github.com/macabeus/js-switch-folklore',
-      stargazers: null,
-      description: null,
       tags: ['TS', 'C', 'React'],
     },
     'TvCodeScreen': {
       priority: 8,
       link: 'https://github.com/macabeus/TvCodeScreen',
-      stargazers: null,
-      description: null,
       tags: ['Swift', 'Apple TV'],
     },
-  })
-
-  const enrichmentPetProjects = async () => {
-    const allRepos = await fetchRepositories()
-
-    allRepos
-      .forEach((repo) => {
-        if (repo.name in petProjects) {
-          petProjects[repo.name].stargazers = repo.stargazers_count
-          petProjects[repo.name].description = repo.description
-        }
-      })
   }
 
-  onMount(() => {
-    enrichmentPetProjects()
+  let repositories: Map<string, Repository> = $state.raw(new Map())
+
+  onMount(async () => {
+    try {
+      const allRepositories = await fetchRepositories()
+      repositories = new Map(allRepositories.map(repository => [repository.name, repository]))
+    } catch {
+      // Stars and descriptions are a nice-to-have: keep the static content if GitHub is unavailable (e.g. rate-limited)
+    }
   })
 </script>
 
@@ -164,13 +143,15 @@
   <h1>Pet Open Source Projects</h1>
 
   <GridWorks works={petProjects}>
-    {#snippet children({ description, stargazers, tags })}
-      {#if description}
-        <p>{description}</p>
+    {#snippet children({ tags }, name)}
+      {@const repository = repositories.get(name)}
+
+      {#if repository?.description}
+        <p>{repository.description}</p>
       {/if}
 
-      {#if stargazers !== null}
-        <p>⭐ {stargazers}</p>
+      {#if repository}
+        <p>⭐ {repository.stargazers_count}</p>
       {/if}
 
       <p>

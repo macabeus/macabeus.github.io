@@ -1,14 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
 
-  let { onChanged, children }: { onChanged: (newStatus: boolean) => void, children: Snippet } = $props()
-
-  let active = $state(false)
-
-  const toggleActiveHandle = () => {
-    active = !active
-    onChanged(active)
-  }
+  let { pressed = $bindable(false), children }: { pressed?: boolean, children: Snippet } = $props()
 </script>
 
 <style>
@@ -32,15 +25,11 @@
     filter: brightness(120%);
   }
 
-  .active {
+  button[aria-pressed='true'] {
     background-color: rgba(191, 191, 191, 0.5);
   }
 </style>
 
-<button
-  class={{ active }}
-  aria-pressed={active}
-  onclick={toggleActiveHandle}
->
+<button aria-pressed={pressed} onclick={() => { pressed = !pressed }}>
   {@render children()}
 </button>

@@ -1,3 +1,5 @@
+import type { Talk } from '#lib/types.ts'
+
 const talks: Talk[] = [
   {
     title: 'The day I reverse engineered a furry Gameboy Advance game',

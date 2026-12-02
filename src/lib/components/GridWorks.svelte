@@ -3,7 +3,7 @@
 
   let { works, children }: {
     works: { [name: string]: T },
-    children: Snippet<[T]>,
+    children: Snippet<[work: T, name: string]>,
   } = $props()
 
   const sortedWorks = $derived(
@@ -35,7 +35,7 @@
     <article>
       <h5><a href={workMetadata.link} target="_blank" rel="noopener noreferrer">{name}</a></h5>
 
-      {@render children(workMetadata)}
+      {@render children(workMetadata, name)}
     </article>
   {/each}
 </div>
