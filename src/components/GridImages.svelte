@@ -1,7 +1,7 @@
 <script lang="ts">
-  export let images: Array<{ src: string, alt: string, caption: string }>
+  let { images }: { images: Array<{ src: string, alt: string, caption: string }> } = $props()
 
-  let showCaption: number | null
+  let showCaption: number | null = $state(null)
 </script>
 
 <style>
@@ -57,15 +57,15 @@
 </style>
 
 <div>
-  {#each images as image, index}
+  {#each images as image, index (image.src)}
     <figure>
       <img
         src={image.src}
         alt={image.alt}
-        on:focus={() => { showCaption = index }}
-        on:mouseover={() => { showCaption = index }}
-        on:mouseout={() => { showCaption = null }}
-        on:blur={() => { showCaption = null }}
+        onfocus={() => { showCaption = index }}
+        onmouseover={() => { showCaption = index }}
+        onmouseout={() => { showCaption = null }}
+        onblur={() => { showCaption = null }}
       >
 
       <figcaption class:show={showCaption === index}>
