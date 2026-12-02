@@ -1,7 +1,7 @@
 <script lang="ts">
   import { asset } from '$app/paths'
-  import RouteLink from './RouteLink.svelte'
-  import SocialLinks from './SocialLinks.svelte'
+  import RouteLink from '#lib/components/RouteLink.svelte'
+  import SocialLinks from '#lib/components/SocialLinks.svelte'
 </script>
 
 <style>

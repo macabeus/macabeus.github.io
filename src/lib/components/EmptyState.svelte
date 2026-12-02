@@ -1,5 +1,5 @@
 <script lang="ts">
-  import NoSearchResult from '../svgs/NoSearchResult.svelte'
+  import NoSearchResult from '#lib/svgs/NoSearchResult.svelte'
 </script>
 
 <style>

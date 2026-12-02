@@ -5,7 +5,7 @@
   import { faLinkedin } from '@fortawesome/free-brands-svg-icons/faLinkedin'
   import { faStackOverflow } from '@fortawesome/free-brands-svg-icons/faStackOverflow'
   import { faTwitter } from '@fortawesome/free-brands-svg-icons/faTwitter'
-  import MyAnimeList from '../svgs/MyAnimeList.svelte'
+  import MyAnimeList from '#lib/svgs/MyAnimeList.svelte'
 </script>
 
 <style>
