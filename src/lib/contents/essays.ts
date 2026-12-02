@@ -2,6 +2,7 @@ import type { Essay } from '#lib/types.ts'
 
 const threadReader = (id: string) => `https://threadreaderapp.com/thread/${id}.html`
 const bluesky = (postId: string) => `https://bsky.app/profile/macabeus.bsky.social/post/${postId}`
+const x = (statusId: string) => `https://x.com/bmacabeus/status/${statusId}`
 
 /** Articles published on a blog */
 export const posts: Essay[] = [
@@ -285,6 +286,86 @@ export const threads: Essay[] = [
         language: 'Portuguese',
         chapters: [
           {
+            title: 'setTimeout com Infinity',
+            date: '2021-02-06',
+            link: x('1358068798675443712'),
+          },
+          {
+            title: 'TS: precedência em Array<() => void | null>',
+            date: '2021-02-07',
+            link: x('1358479917659348993'),
+          },
+          {
+            title: 'Empty slots, forEach e slice',
+            date: '2021-02-09',
+            link: x('1359197879307501568'),
+          },
+          {
+            title: 'CSS: margin-top em porcentagem',
+            date: '2021-03-11',
+            link: x('1370123885832593409'),
+          },
+          {
+            title: 'includes com NaN e -0',
+            date: '2021-04-02',
+            link: x('1378007389916561410'),
+          },
+          {
+            title: 'window no Node.js',
+            date: '2021-05-21',
+            link: x('1395695312552009729'),
+          },
+          {
+            title: 'Aplicação parcial com bind',
+            date: '2021-06-22',
+            link: x('1407298632861245440'),
+          },
+          {
+            title: 'Índice BigInt e length',
+            date: '2021-06-28',
+            link: x('1409614776469229573'),
+          },
+          {
+            title: 'Reflect.has e hasOwnProperty',
+            date: '2021-07-10',
+            link: x('1413898273686007809'),
+          },
+          {
+            title: 'this num método passado ao setTimeout',
+            date: '2021-07-28',
+            link: x('1420341429293965315'),
+          },
+          {
+            title: 'Keywords reservadas',
+            date: '2021-09-06',
+            link: x('1434838838757793792'),
+          },
+          {
+            title: 'Object.seal num array com empty slots',
+            date: '2022-01-24',
+            link: x('1485628279180693508'),
+          },
+          {
+            title: 'Symbol no JSON.stringify e em template string',
+            date: '2022-05-27',
+            link: x('1530207334055743488'),
+          },
+          {
+            title: 'Lendo o body do fetch duas vezes',
+            date: '2022-06-19',
+            link: x('1538487484367220741'),
+          },
+          {
+            title: 'Ternários e o operador vírgula',
+            date: '2023-04-10',
+            link: x('1645363341504700417'),
+          },
+          {
+            title: 'TS: interseção de tipos',
+            date: '2023-04-27',
+            link: x('1651533939935178759'),
+          },
+          {
             title: 'name = { prop: "foo" } no browser',
             date: '2024-10-25',
             link: bluesky('3l7ek7bzlm72w'),
@@ -308,7 +389,7 @@ export const threads: Essay[] = [
       },
     ],
     topics: ['Web'],
-    tech: ['JavaScript'],
+    tech: ['JavaScript', 'TypeScript'],
   },
   {
     kind: 'post',
