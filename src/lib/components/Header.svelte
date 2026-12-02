@@ -44,6 +44,7 @@
       <RouteLink path="/">Home</RouteLink>
       <RouteLink path="/essays">Essays</RouteLink>
       <RouteLink path="/talks">Talks</RouteLink>
+      <RouteLink path="/podcast">Podcast</RouteLink>
       <RouteLink path="/projects">Projects</RouteLink>
       <RouteLink path="/communities">Communities</RouteLink>
     </nav>

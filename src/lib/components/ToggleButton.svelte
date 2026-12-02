@@ -5,31 +5,28 @@
 </script>
 
 <style>
+  /* The .chip shape, like the topics under each work, so a filter and the tag it matches look the same */
   button {
-    outline: none;
-
-    border-radius: 2px;
-    padding: 1px 3px;
-
-    font-size: 0.9rem;
-
-    transition: all 0.2s ease-out;
-
-    border: 1px solid rgba(191, 191, 191, 0.5);
-    background-color: transparent;
-
     cursor: pointer;
+    transition: all 0.2s ease-out;
   }
 
   button:hover {
-    filter: brightness(120%);
+    border-color: var(--link-color);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 1px;
   }
 
   button[aria-pressed='true'] {
-    background-color: rgba(191, 191, 191, 0.5);
+    border-color: var(--link-color);
+    background-color: var(--link-color);
+    color: #fff;
   }
 </style>
 
-<button aria-pressed={pressed} onclick={() => { pressed = !pressed }}>
+<button class="chip" aria-pressed={pressed} onclick={() => { pressed = !pressed }}>
   {@render children()}
 </button>

@@ -33,8 +33,9 @@ export default defineConfig(
     }
   },
   {
-    // These components only render links to external websites, which must not go through resolve()
-    files: ['src/lib/components/GridWorks.svelte', 'src/lib/components/WorkCell.svelte'],
+    // External links must not go through resolve(). Links to other sites in the content go through this component,
+    // whose href is a prop the rule can't tell is external
+    files: ['src/lib/components/ExternalLink.svelte'],
     rules: {
       'svelte/no-navigation-without-resolve': 'off'
     }

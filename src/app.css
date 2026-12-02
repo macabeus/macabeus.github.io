@@ -7,6 +7,7 @@
   --text-color: #1f2734;
   --link-color: #545b64;
   --border-color: #cbd5e0;
+  --chip-fill-color: #edf0f4;
 
   --black: #000;
 
@@ -76,4 +77,44 @@ h6 {
   p {
     font-size: 1.4rem;
   }
+}
+
+/* Details under a work: notes, translations, events. Nested notes keep their parent's size */
+.notes {
+  font-size: 90%;
+}
+
+.notes .notes {
+  font-size: inherit;
+}
+
+/* Separators are drawn with CSS so they don't depend on whitespace in the markup */
+.comma-separated > * + *::before {
+  content: ', ';
+}
+
+.dash-separated > * + *::before {
+  content: ' — ';
+}
+
+.dot-separated > * + *::before {
+  content: ' · ';
+}
+
+/* Topics and tech under a work, and the filters that match them, share one shape */
+.chip {
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  line-height: 1.5;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--link-color);
+  background-color: transparent;
+}
+
+/* Tech is a label, never a filter, so it has no outline to click */
+.chip.filled {
+  border-color: transparent;
+  background-color: var(--chip-fill-color);
 }

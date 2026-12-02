@@ -1,7 +1,9 @@
 <script lang="ts">
   import { asset } from '$app/paths'
+  import ExternalLink from '#lib/components/ExternalLink.svelte'
   import GridImages from '#lib/components/GridImages.svelte'
   import GridWorks from '#lib/components/GridWorks.svelte'
+  import RelatedLink from '#lib/components/RelatedLink.svelte'
 
   const formerOrganizer = {
     Pylestras: {
@@ -41,11 +43,11 @@
   <h1>Organizer</h1>
 
   <article>
-    <h5><a href="https://gambiconf.dev/" target="_blank" rel="noopener noreferrer">GambiConf</a></h5>
+    <h5><ExternalLink href="https://gambiconf.dev/">GambiConf</ExternalLink></h5>
 
     <p>
       I'm the organizer of <strong>GambiConf</strong>, an event focused on Portuguese-speaking audiences inspired
-      by <a href="https://bangbangcon.com/" target="_blank" rel="noopener noreferrer">!!Con</a> to bring the fun
+      by <ExternalLink href="https://bangbangcon.com/">!!Con</ExternalLink> to bring the fun
       side of Computer Engineering — the one we usually won't learn and use in our day-to-day work.
     </p>
 
@@ -53,6 +55,8 @@
       Think of it as a place where the speakers can share unusual pet projects and mind-blowing stuff, like
       running DOOM in an oscilloscope or fluid computing.
     </p>
+
+    <RelatedLink subject="gambiconf" />
   </article>
 </article>
 

@@ -7,7 +7,8 @@ const papers: Paper[] = [
     eventName: 'SBRC 2018',
     paperLink: 'https://sol.sbc.org.br/index.php/wscdc/article/view/2400/2364',
     eventLink: 'http://www.sbrc2018.ufscar.br/en/',
-    tags: ['Security', 'IPFS'],
+    topics: ['Security', 'Distributed Systems'],
+    tech: ['IPFS'],
   },
   {
     title: 'Construção de fractais com a linguagem de programação LOGO',
@@ -15,7 +16,8 @@ const papers: Paper[] = [
     eventName: 'Unifor (XX - Encontro de Iniciação à Pesquisa)',
     paperLink: 'https://uol.unifor.br/oul/conteudosite/?cdConteudo=5013944',
     eventLink: 'https://www.unifor.br/web/pesquisa-inovacao/anais-dos-encontros-cientificos',
-    tags: ['LOGO'],
+    topics: ['Compilers & Languages'],
+    tech: ['LOGO'],
   },
 ]
 
