@@ -8,5 +8,7 @@
 
 <img
   src="https://avatars.githubusercontent.com/u/9501115"
-  alt="Profile"
+  alt="Bruno Macabeus"
+  width="256"
+  height="256"
 >

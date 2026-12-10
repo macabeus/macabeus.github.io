@@ -35,7 +35,6 @@
 </style>
 
 <svelte:head>
-  <title>Macabeus' Hub</title>
   <Seo />
 </svelte:head>
 

@@ -22,23 +22,28 @@ const subjects: Record<SubjectId, Subject> = {
   },
   'ai-decompilation': {
     title: 'Game decompilation using AI',
-    description: 'Using LLMs for matching decompilation of retro games, and the tools I built for it.',
+    description: 'LLM agent pipelines for matching decompilation of retro games, where a byte-identical binary gives every run an objective pass or fail. The tools I built, how I benchmarked them, and what I learned.',
     links: [],
     projects: [
       {
         name: 'mizuchi',
         link: github('mizuchi'),
-        description: 'Forge C from the ashes of assembly',
+        description: 'Pipeline that has an LLM write C, compile it and retry until it matches the target binary',
+      },
+      {
+        name: 'asmlift',
+        link: github('asmlift'),
+        description: 'Matching decompiler designed and iterated on by an AI loop, with a public benchmark',
       },
       {
         name: 'kappa',
         link: github('kappa'),
-        description: 'Your decompiler buddy who lives on VS Code',
+        description: 'VS Code extension with a prompt builder and an agent mode for decompiling functions',
       },
       {
         name: 'transmuter',
         link: github('transmuter'),
-        description: 'Mutate rough source into a perfect, golden match',
+        description: 'Mutates nearly matching source until it compiles to a perfect match',
       },
     ],
   },
@@ -61,7 +66,7 @@ const subjects: Record<SubjectId, Subject> = {
   },
   'gambiconf': {
     title: 'GambiConf',
-    description: 'The event I organize for Portuguese-speaking audiences, about the fun side of Computer Engineering.',
+    description: 'The event I founded and organize for Portuguese-speaking audiences, about the fun side of Computer Engineering.',
     links: [{ label: 'gambiconf.dev', url: 'https://gambiconf.dev/' }],
     projects: [],
   },

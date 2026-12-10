@@ -28,9 +28,6 @@
   }
 </style>
 
-<svelte:head>
-  <title>{subject.title} — Macabeus' Hub</title>
-</svelte:head>
 
 <article>
   <h1>{subject.title}</h1>

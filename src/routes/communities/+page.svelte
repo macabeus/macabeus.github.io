@@ -8,8 +8,8 @@
   const formerOrganizer = {
     Pylestras: {
       priority: 1,
-      link: 'https://www.pylestras.org/',
-      description: "I was the Python's community organizer in the city of Fortaleza.",
+      link: 'https://web.archive.org/web/20220817104123/http://www.pylestras.org/',
+      description: "I was an organizer of the Python community in the city of Fortaleza.",
     },
     CocoaHeads: {
       priority: 1,
@@ -46,7 +46,7 @@
     <h5><ExternalLink href="https://gambiconf.dev/">GambiConf</ExternalLink></h5>
 
     <p>
-      I'm the organizer of <strong>GambiConf</strong>, an event focused on Portuguese-speaking audiences inspired
+      I founded and organize <strong>GambiConf</strong>, an event focused on Portuguese-speaking audiences inspired
       by <ExternalLink href="https://bangbangcon.com/">!!Con</ExternalLink> to bring the fun
       side of Computer Engineering — the one we usually won't learn and use in our day-to-day work.
     </p>

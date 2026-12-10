@@ -6,7 +6,7 @@ const papers: Paper[] = [
     date: '2018-05-06',
     eventName: 'SBRC 2018',
     paperLink: 'https://sol.sbc.org.br/index.php/wscdc/article/view/2400/2364',
-    eventLink: 'http://www.sbrc2018.ufscar.br/en/',
+    eventLink: 'https://web.archive.org/web/20221101200037/http://www.sbrc2018.ufscar.br/en/',
     topics: ['Security', 'Distributed Systems'],
     tech: ['IPFS'],
   },
