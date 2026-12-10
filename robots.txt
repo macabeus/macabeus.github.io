@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://macabeus.github.io/sitemap.xml

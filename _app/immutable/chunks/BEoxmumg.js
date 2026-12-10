@@ -1,0 +1,1 @@
+import{G as e,I as t,L as n,R as r,W as i,b as a,bt as o,j as s,k as c,nt as l}from"./OJkWlwGr.js";var u=r(`<a target="_blank" rel="noopener noreferrer"><!></a>`);function d(r,d){var f=n(),p=e(f),m=e=>{var n=u(),r=i(n);s(r,()=>d.children),o(n),l(()=>a(n,`href`,d.href)),t(e,n)},h=r=>{var i=n(),a=e(i);s(a,()=>d.children),t(r,i)};c(p,e=>{d.href?e(m):e(h,-1)}),t(r,f)}export{d as t};
