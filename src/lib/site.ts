@@ -32,7 +32,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/talks': {
     title: `Talks · ${fullName}`,
-    description: `Conference talks by ${fullName} since 2016, at BruCON, Heapcon, H2HC, BalCCon and more, with recordings and slides.`,
+    description: `Talks by ${fullName} at conferences and meetups since 2016, including BruCON, Heapcon, H2HC and BalCCon, with recordings and slides.`,
   },
   '/podcast': {
     title: `Podcast · ${fullName}`,

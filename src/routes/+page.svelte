@@ -3,11 +3,8 @@
   import Avatar from '#lib/components/Avatar.svelte'
   import ExternalLink from '#lib/components/ExternalLink.svelte'
   import subjects from '#lib/contents/subjects.ts'
-  import talks from '#lib/contents/talks.ts'
   import { tagline } from '#lib/site.ts'
   import type { SubjectId } from '#lib/types.ts'
-
-  const presentations = talks.flatMap(talk => talk.versions.flatMap(version => version.presentations))
 
   const subjectIds = Object.keys(subjects) as SubjectId[]
 
@@ -87,8 +84,8 @@
     </li>
     <li>
       <strong>Speaking.</strong>
-      I have given {presentations.length} conference presentations since 2016, at BruCON, Heapcon, H2HC, BalCCon
-      and others. <a href={resolve('/talks')}>Talks</a>.
+      I have given more than 25 talks at conferences and meetups since 2016, including BruCON, Heapcon, H2HC
+      and BalCCon. <a href={resolve('/talks')}>Talks</a>.
     </li>
     <li>
       <strong>Community.</strong>
