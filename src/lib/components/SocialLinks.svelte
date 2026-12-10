@@ -51,7 +51,7 @@
     <Fa icon={faTwitter} />
   </a>
 
-  <a href="https://myanimelist.net/profile/trickster42" target="_blank" rel="noopener noreferrer" aria-label="My Anime List" class="raw-svg">
+  <a href="https://myanimelist.net/profile/trickster42" target="_blank" rel="noopener noreferrer me" aria-label="My Anime List" class="raw-svg">
     <MyAnimeList />
   </a>
 </address>
