@@ -131,16 +131,37 @@
   <h1>Featured Projects</h1>
 
   <GridImages
+    columns={3}
     images={[
       {
-        src: asset('vscode-fluent.png'),
+        src: asset('mizuchi.webp'),
+        alt: 'Mizuchi run report, showing the success rate of a decompilation run and the result of each function',
+        caption: 'mizuchi',
+      },
+      {
+        src: asset('asmlift.webp'),
+        alt: 'asmlift benchmark report, with charts of how many functions it matches',
+        caption: 'asmlift',
+      },
+      {
+        src: asset('kappa.webp'),
+        alt: 'VS Code with the extension Kappa showing a scatter chart of functions grouped by similarity',
+        caption: 'kappa',
+      },
+      {
+        src: asset('vscode-fluent.webp'),
         alt: 'VS Code with the extension vscode-fluent running',
         caption: 'vscode-fluent',
       },
       {
-        src: asset('klo-gba-js.png'),
+        src: asset('klo-gba-js.webp'),
         alt: "klo-gba.js website, showing a Game Boy Advance running Klonoa's game and a tilemap editor",
         caption: 'klo-gba.js',
+      },
+      {
+        src: asset('macro-compiler.webp'),
+        alt: 'Talk about MacroCompiler, with the slide showing the source code and its version compiled',
+        caption: 'MacroCompiler',
       },
     ]}
   />
@@ -223,7 +244,7 @@
 
   <p>
     I learned how to code by contributing to open source, which I have been doing since 2012. I have had
-    pull requests merged into more than 40 projects that aren't mine, including:
+    pull requests merged into more than 30 projects that aren't mine, including:
     {#each upstream as { name, repository }, index (repository)}
       <ExternalLink href={mergedIn(repository)}>{name}</ExternalLink>{index < upstream.length - 1 ? ', ' : '.'}
     {/each}

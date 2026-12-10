@@ -78,7 +78,7 @@
     </li>
     <li>
       <strong>Open source.</strong>
-      I have been contributing to open source since 2012, with pull requests merged into more than 40
+      I have been contributing to open source since 2012, with pull requests merged into more than 30
       projects that aren't mine, including
       <ExternalLink href={mergedIn('babel/babel')}>Babel</ExternalLink>,
       <ExternalLink href={mergedIn('isomorphic-git/isomorphic-git')}>isomorphic-git</ExternalLink>,

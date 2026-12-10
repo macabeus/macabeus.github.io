@@ -1,5 +1,9 @@
 <script lang="ts">
-  let { images }: { images: Array<{ src: string, alt: string, caption: string }> } = $props()
+  let { images, columns }: {
+    images: Array<{ src: string, alt: string, caption: string }>,
+    /** Lays the images out in rows of this many, all cropped to the same shape. Left out, they share a single row */
+    columns?: number,
+  } = $props()
 
   let showCaption: number | null = $state(null)
 </script>
@@ -14,9 +18,27 @@
     margin-top: 100px;
   }
 
+  div.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (min-width: 640px) {
+    div.grid {
+      grid-template-columns: repeat(var(--columns), 1fr);
+    }
+  }
+
   figure {
     position: relative;
     margin: 0;
+  }
+
+  .grid img {
+    display: block;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top;
   }
 
   img {
@@ -56,7 +78,7 @@
   }
 </style>
 
-<div>
+<div class:grid={columns !== undefined} style:--columns={columns}>
   {#each images as image, index (image.src)}
     <figure>
       <img
