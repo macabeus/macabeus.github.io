@@ -54,7 +54,7 @@ const talks: Talk[] = [
           {
             date: '2021-08-14',
             eventName: 'DEFCON Furs 2021',
-            eventLink: 'https://2021.dcfurs.com/',
+            eventLink: webArchive('20221003021727/https://2021.dcfurs.com/'),
             videoLinks: ['https://www.youtube.com/watch?v=RMM_5bq3Ct8'],
             slidesLinks: ['https://speakerdeck.com/macabeus/the-day-i-reverse-engineered-a-furry-gameboy-advance-game'],
           },
@@ -194,7 +194,6 @@ const talks: Talk[] = [
           {
             date: '2018-11-14',
             eventName: 'The Conf 2018',
-            eventLink: 'https://2018.theconf.club/',
             videoLinks: ['https://www.youtube.com/watch?v=zMJYoYwOCd4'],
             slidesLinks: ['https://speakerdeck.com/macabeus/demystifying-compilers-by-writing-your-own'],
           },

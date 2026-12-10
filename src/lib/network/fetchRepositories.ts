@@ -6,7 +6,11 @@ const fetchRepositories = async (): Promise<Repository[]> => {
   const repositories: Repository[] = []
 
   for (let page = 1; ; page++) {
-    const response = await fetch(`https://api.github.com/users/macabeus/repos?per_page=${PER_PAGE}&type=sources&page=${page}`)
+    const response = await fetch(
+      `https://api.github.com/users/macabeus/repos?per_page=${PER_PAGE}&type=sources&page=${page}`,
+      // Optional: a token raises the rate limit, which matters on shared build machines
+      { headers: process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {} },
+    )
     if (!response.ok) {
       throw new Error(`GitHub API responded with ${response.status}`)
     }
